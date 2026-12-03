@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:5000/api/tasks
+
+### 1. Create task (expect 201)
+# @name createTask
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Finish assignment",
+  "description": "REST API project",
+  "dueDate": "2026-12-10"
+}
+
+### 1b. Create task without title (expect 400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "description": "missing title"
+}
+
+### 2. Get all tasks (expect 200)
+GET {{baseUrl}}
+
+### 2b. Get completed tasks only (expect 200)
+GET {{baseUrl}}?completed=true
+
+### 3. Get one task (expect 200)
+@taskId = {{createTask.response.body.id}}
+GET {{baseUrl}}/{{taskId}}
+
+### 3b. Get nonexistent task (expect 404)
+GET {{baseUrl}}/64b7f0000000000000000000
+
+### 4. Update task (expect 200)
+PATCH {{baseUrl}}/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+### 5. Delete task (expect 200 or 204)
+DELETE {{baseUrl}}/{{taskId}}
